@@ -1,0 +1,213 @@
+data_preprocessing:
+  raw_path: data/raw/all_Article_df.parquet
+
+data_to_train:
+  preprocessed_path: data/preprocessed/dataset_full.parquet
+
+training:
+  test_size: 0.20
+  random_state: 42
+  stratify: true
+
+model:
+  svm:
+    grid:
+      tfidf__ngram_range:
+        - [1, 3]
+      tfidf__max_features:
+        - 10000
+      tfidf__min_df:
+        - 5
+      tfidf__max_df:
+        - 0.9
+      tfidf__sublinear_tf:
+        - true
+      clf__kernel:
+        - linear
+      clf__C:
+        - 0.1
+        - 1
+        - 10
+  metric: f1_macro
+
+#For training this models can be used
+#I suggest copying this models over the initial model, changing the hyperparameters if wanted
+
+#model:
+#  svm:
+#    grid:
+#      tfidf__ngram_range:
+#        - [1, 3]
+#      tfidf__max_features:
+#        - 10000
+#      tfidf__min_df:
+#        - 5
+#      tfidf__max_df:
+#        - 0.9
+#      tfidf__sublinear_tf:
+#        - true
+#      clf__kernel:
+#        - linear
+#      clf__C:
+#        - 0.1
+#        - 1
+#        - 10
+
+#model:
+#  svm:
+#    grid:
+#      - tfidf__ngram_range:
+#          - [1, 3]
+#        tfidf__max_features:
+#          - 10000
+#        tfidf__min_df:
+#          - 5
+#        tfidf__max_df:
+#          - 0.9
+#        tfidf__sublinear_tf:
+#          - true
+#        clf__kernel:
+#          - linear
+#        clf__C:
+#          - 0.1
+#          - 1
+#          - 10
+#
+#      - tfidf__ngram_range:
+#          - [1, 3]
+#        tfidf__max_features:
+#          - 10000
+#        tfidf__min_df:
+#          - 5
+#        tfidf__max_df:
+#          - 0.9
+#        tfidf__sublinear_tf:
+#          - true
+#        clf__kernel:
+#          - rbf
+#        clf__C:
+#          - 1
+#          - 10
+#        clf__gamma:
+#          - scale
+#          - 0.01
+#          - 0.001
+#
+#      - tfidf__ngram_range:
+#          - [1, 3]
+#        tfidf__max_features:
+#          - 10000
+#        tfidf__min_df:
+#          - 5
+#        tfidf__max_df:
+#          - 0.9
+#        tfidf__sublinear_tf:
+#          - true
+#        clf__kernel:
+#          - poly
+#        clf__C:
+#          - 1
+#        clf__degree:
+#          - 2
+#          - 3
+#        clf__gamma:
+#          - scale
+
+#model:
+#  logistic_regression:
+#    grid:
+#      tfidf__ngram_range:
+#        - [1, 3]
+#      tfidf__max_features:
+#        - 10000
+#      tfidf__min_df:
+#        - 5
+#      tfidf__max_df:
+#        - 0.9
+#      tfidf__sublinear_tf:
+#        - true
+#      clf__penalty
+#        - l2
+#      clf__solver
+#        - lbfgs
+#        - saga
+#      clf__C:
+#        - 0.1
+#        - 1
+#        - 10
+
+#      tfidf__ngram_range:
+#        - [1, 3]
+#      tfidf__max_features:
+#        - 10000
+#      tfidf__min_df:
+#        - 5
+#      tfidf__max_df:
+#        - 0.9
+#      tfidf__sublinear_tf:
+#        - true
+#      clf__penalty
+#        - l1
+#      clf__solver
+#        - saga
+#      clf__C:
+#        - 0.1
+#        - 1
+#        - 10
+
+#model:
+#  naive_bayes:
+#    grid:
+#      tfidf__ngram_range:
+#        - [1, 3]
+#      tfidf__max_features:
+#        - 10000
+#      tfidf__min_df:
+#        - 5
+#      tfidf__max_df:
+#        - 0.9
+#      tfidf__sublinear_tf:
+#        - true
+#      clf__penalty
+#        - l2
+#      clf__alpha
+#        - 0.01
+#        - 0.1
+#        - 0.5
+#        - 1.0
+#      clf__fit_prior:
+#        - True
+#        - False
+
+#model:
+#  random_forest:
+#    grid:
+#      clf__n_estimators
+#        - 100
+#        - 200
+#      clf__max_depth
+#        - None
+#        - 20
+#        - 40
+#      clf__min_samples_split:
+#        - 2
+#        - 5
+#      clf__min_samples_leaf:
+#        - 1
+#        - 2
+#      clf__max_features:
+#        - sqrt
+#        - log2
+
+#model:
+#  k_nearest_neighbors:
+#    grid:
+#      clf__metric
+#        - cosine
+#      clf__weights
+#        - uniform
+#        - distance
+#      clf__n_neighbors:
+#        - 3
+#        - 5
+#        - 7
